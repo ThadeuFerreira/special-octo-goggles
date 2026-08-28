@@ -27,7 +27,11 @@ def update_migration_manifest(release_dir: Path, release_manifest: Path) -> None
     document = json.loads(migration_manifest.read_text(encoding="utf-8"))
     relative_path = str(release_manifest.relative_to(release_dir.parent.parent))
     for file_record in document.get("files", []):
-        if file_record.get("path") == relative_path:
+        recorded_path = file_record.get("path")
+        if recorded_path and (
+            Path(recorded_path).resolve() == release_manifest
+            or recorded_path == relative_path
+        ):
             file_record["bytes"] = release_manifest.stat().st_size
             file_record["sha256"] = sha256(release_manifest)
             break

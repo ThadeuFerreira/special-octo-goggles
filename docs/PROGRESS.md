@@ -12,3 +12,7 @@
 - `main` is the reviewed baseline. Each stage change uses a branch and pull request.
 - Every merged pull request must update this file, link its issue, and pass the corpus tests.
 - Derived data is released through checksummed manifests; raw source books are never committed or uploaded by this repository.
+
+## Changelog
+
+- 2026-08-28 — `stage2-pilot-v1` baseline was published; release metadata now records its immutable commit and tag.
