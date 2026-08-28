@@ -153,6 +153,7 @@ app.get('/api/books', (req, res) => {
       canonical,
       has_silver,
       status,
+      tier,
       limit = 50,
       offset = 0,
       sort_by = 'id',
@@ -161,6 +162,25 @@ app.get('/api/books', (req, res) => {
 
     const clauses = [];
     const params = [];
+
+    const validTiers = new Set([
+      'grrm_core',
+      'grrm_direct_influence',
+      'sff_pillars',
+      'scripts_and_novelizations',
+      'general_unrelated'
+    ]);
+
+    if (tier) {
+      const requestedTier = String(tier).toLowerCase().trim();
+      if (!validTiers.has(requestedTier)) {
+        return res.status(400).json({ error: 'Unsupported curation tier' });
+      }
+      // Tiers live in the JSON-array ``genres`` field.  SQLite LIKE keeps
+      // this compatible with databases created without JSON1 support.
+      clauses.push("LOWER(COALESCE(s.genres, '')) LIKE ?");
+      params.push(`%"${requestedTier}"%`);
+    }
 
     if (author) {
       clauses.push('(b.author_norm LIKE ? OR b.author_raw LIKE ? OR s.author LIKE ?)');
@@ -612,7 +632,7 @@ if (require.main === module) {
     console.log(`[Express API] Endpoints:`);
     console.log(`  - GET  /api/health`);
     console.log(`  - GET  /api/stats`);
-    console.log(`  - GET  /api/books (params: author, title, date_from, date_to, min_pages, max_pages, min_tokens, max_tokens, format, canonical)`);
+    console.log(`  - GET  /api/books (params: author, title, date_from, date_to, min_pages, max_pages, min_tokens, max_tokens, format, canonical, tier)`);
     console.log(`  - GET  /api/books/:id`);
     console.log(`  - GET  /api/authors`);
     console.log(`  - GET  /api/silver`);

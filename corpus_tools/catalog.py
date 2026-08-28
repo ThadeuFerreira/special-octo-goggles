@@ -143,6 +143,7 @@ def query_catalog(
     is_canonical: bool | None = None,
     has_silver: bool | None = None,
     status: str | None = None,
+    tier: str | None = None,
     limit: int = 50,
     offset: int = 0,
 ) -> list[dict[str, Any]]:
@@ -160,6 +161,7 @@ def query_catalog(
         is_canonical=is_canonical,
         has_silver=has_silver,
         status=status,
+        tier=tier,
         limit=limit,
         offset=offset,
     )
@@ -180,6 +182,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--format", choices=["pdf", "epub"], help="Filter by format")
     parser.add_argument("--canonical-only", action="store_true", help="Only show canonical editions")
     parser.add_argument("--silver-only", action="store_true", help="Only show books with silver enriched data")
+    parser.add_argument(
+        "--tier",
+        choices=[
+            "grrm_core",
+            "grrm_direct_influence",
+            "sff_pillars",
+            "scripts_and_novelizations",
+            "general_unrelated",
+        ],
+        help="Filter by the curation/influence tier",
+    )
     parser.add_argument("--status", help="Filter by silver status (pending, extracted, enriched, etc.)")
     parser.add_argument("--info", type=int, help="Display full details for a specific book ID")
     parser.add_argument("--stats", action="store_true", help="Display overall database statistics")
@@ -273,6 +286,7 @@ def main(argv: list[str] | None = None) -> int:
         is_canonical=True if args.canonical_only else None,
         has_silver=True if args.silver_only else None,
         status=args.status,
+        tier=args.tier,
         limit=args.limit,
         offset=args.offset,
     )

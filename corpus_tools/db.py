@@ -306,6 +306,7 @@ class CorpusDatabase:
         is_canonical: bool | int | None = None,
         has_silver: bool | None = None,
         status: str | None = None,
+        tier: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
     ) -> list[sqlite3.Row]:
@@ -313,6 +314,13 @@ class CorpusDatabase:
         self.initialize()
         clauses: list[str] = []
         params: list[Any] = []
+
+        if tier:
+            # Curation tiers are stored as the first item in the JSON ``genres``
+            # list.  LIKE keeps the query compatible with inventories created
+            # without SQLite's JSON extension.
+            clauses.append("LOWER(COALESCE(s.genres, '')) LIKE ?")
+            params.append(f'%"{tier.lower().strip()}"%')
 
         if author:
             clauses.append("(b.author_norm LIKE ? OR b.author_raw LIKE ? OR s.author LIKE ?)")

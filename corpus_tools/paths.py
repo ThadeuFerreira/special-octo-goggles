@@ -22,3 +22,8 @@ def inventory_db_path() -> Path:
 def stage2_root() -> Path:
     """Return the canonical location of Stage 2 outputs and caches."""
     return data_root() / "stage2"
+
+
+def phase2_root() -> Path:
+    """Return the review-only workspace used by Phase 2 curation."""
+    return data_root() / "training" / "staging" / "phase2"

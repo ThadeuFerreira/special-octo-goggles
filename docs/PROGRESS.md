@@ -6,6 +6,7 @@
 | Stage 2 — Pilot extraction | Review pending | 24-book pilot with page-review artifacts and proper-noun candidates | Human review and explicit pilot approval |
 | Stage 2 — Full batch | Blocked | Sequential, resumable extraction command is implemented | Pilot approval |
 | Stage 3 — Training dataset | Not started | Training-ready lineage directories and release-manifest design established | Approved Stage 2 corpus release |
+| Phase 2 — Selection & organization | In progress | Review-only bibliography and per-file manifest generator implemented | Human bibliography decisions and Stage 2 pilot approval |
 
 ## Working rules
 
@@ -16,3 +17,4 @@
 ## Changelog
 
 - 2026-08-28 — `stage2-pilot-v1` baseline was published; release metadata now records its immutable commit and tag.
+- 2026-08-28 — Phase 2 review manifests added for the 1,146-file / 1,118-canonical inventory; all works remain `include=maybe` until bibliography review.
