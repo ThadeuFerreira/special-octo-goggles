@@ -1,0 +1,26 @@
+# Environments and dependency caches
+.venv/
+env/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+api/node_modules/
+
+# Local configuration and generated runtime output
+.env
+*.log
+*.db
+*.sqlite*
+data/
+cache/
+stage2/
+releases/
+training/
+
+# Never track source books or model weights
+*.pdf
+*.epub
+*.gguf
+*.nemo
+models/

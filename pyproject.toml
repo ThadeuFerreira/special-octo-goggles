@@ -1,0 +1,24 @@
+[project]
+name = "book-corpus-pipeline"
+version = "0.1.0"
+description = "Read-only book corpus inventory, extraction, review, and training-data lineage tooling"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "ebooklib>=0.20",
+    "filelock>=3.32.3",
+    "lxml>=6.1.2",
+    "marker-pdf>=2.0.0",
+    "pymupdf>=1.28.2",
+    "pypdf>=6.16.2",
+    "rich>=13.9.0",
+    "sqlite-vec>=0.1.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

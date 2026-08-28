@@ -1,0 +1,14 @@
+# Corpus Pipeline Progress
+
+| Stage | Status | Evidence | Next gate |
+| --- | --- | --- | --- |
+| Stage 1 — Inventory | Complete | 1,084 files cataloged; 1,060 canonical editions selected | Preserve inventory release and use the dedicated data root |
+| Stage 2 — Pilot extraction | Review pending | 24-book pilot with page-review artifacts and proper-noun candidates | Human review and explicit pilot approval |
+| Stage 2 — Full batch | Blocked | Sequential, resumable extraction command is implemented | Pilot approval |
+| Stage 3 — Training dataset | Not started | Training-ready lineage directories and release-manifest design established | Approved Stage 2 corpus release |
+
+## Working rules
+
+- `main` is the reviewed baseline. Each stage change uses a branch and pull request.
+- Every merged pull request must update this file, link its issue, and pass the corpus tests.
+- Derived data is released through checksummed manifests; raw source books are never committed or uploaded by this repository.
