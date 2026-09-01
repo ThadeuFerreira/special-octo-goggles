@@ -6,8 +6,12 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "beautifulsoup4>=4.15.0",
+    "chromadb>=1.5.0,<2.0.0",
     "ebooklib>=0.20",
     "filelock>=3.32.3",
+    "langchain-chroma>=1.1.0,<2.0.0",
+    "langchain-core>=1.6.0,<2.0.0",
+    "langchain-ollama>=1.1.0,<2.0.0",
     "lxml>=6.1.2",
     "marker-pdf>=2.0.0",
     "pymupdf>=1.28.2",

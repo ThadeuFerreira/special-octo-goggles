@@ -27,3 +27,13 @@ def stage2_root() -> Path:
 def phase2_root() -> Path:
     """Return the review-only workspace used by Phase 2 curation."""
     return data_root() / "training" / "staging" / "phase2"
+
+
+def approved_training_root() -> Path:
+    """Return the human-approved training-data area (never populated implicitly)."""
+    return data_root() / "training" / "approved"
+
+
+def rag_root() -> Path:
+    """Return the non-versioned location for derived retrieval indexes and reports."""
+    return data_root() / "cache" / "rag"
